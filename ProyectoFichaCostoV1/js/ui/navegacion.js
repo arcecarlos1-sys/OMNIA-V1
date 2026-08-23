@@ -1,12 +1,15 @@
 /* ============================================================
    navegacion.js
    Registro central de vistas y construccion de la barra de
-   navegacion.
+   navegacion, con control de acceso por rol/permiso.
 
-   TAREA-01: navegacion basica entre vistas vacias:
-   Login, Nueva Operacion, Resultados, Facturas, Catalogos,
-   Administracion.
+   TAREA-02+: vista Login y modulos posteriores a Nueva Operacion,
+   Resultados, Facturas, Catalogos y Administracion. Las vistas
+   ADMIN (facturas, administracion, catalogos) se ocultan para
+   CLIENTE o se muestran segun permiso explicito.
    ============================================================ */
+
+import { obtenerSesion } from '../servicios/autenticacion.js';
 
 const registro = new Map();
 let contenedor = null;
@@ -23,41 +26,69 @@ export function iniciar(selectores) {
 }
 
 /**
- * Registra una vista para poder mostrarla y crear su boton.
- * @param {string} clave Identificador unico de la vista.
- * @param {string} etiqueta Texto visible en la barra de navegacion.
- * @param {Function} render(contenedor) Dibuja la vista en el contenedor.
+ * Registra una vista.
+ *
+ * @param {string} clave Identificador unico.
+ * @param {string} etiqueta Texto visible.
+ * @param {Function} render(contenedor).
+ * @param {object} [acceso] { permiso?: string, soloAdmin?: boolean }.
+ *   La vista se muestra si se cumple al menos un permiso dado, o si
+ *   soloAdmin es true y el rol es ADMIN.
  */
-export function registrarVista(clave, etiqueta, render) {
-  registro.set(clave, { etiqueta, render });
+export function registrarVista(clave, etiqueta, render, acceso = null) {
+  registro.set(clave, { etiqueta, render, acceso });
+}
+
+/** Devuelve true si la sesion actual puede ver la vista indicada. */
+export function puedeVer(clave) {
+  const vista = registro.get(clave);
+  if (!vista) return false;
+  const permisoRequerido = vista.acceso?.permiso;
+  const soloAdmin = vista.acceso?.soloAdmin === true;
+  if (!permisoRequerido && !soloAdmin) return true;
+
+  const sesion = obtenerSesion();
+  if (!sesion || sesion.estado !== 'activa') return false;
+  if (soloAdmin) return sesion.usuario?.rol === 'ADMIN';
+  return sesion.permisos?.[permisoRequerido] === true;
 }
 
 /**
- * Muestra la vista indicada y marca su estado como activa.
+ * Muestra la vista indicada (si hay acceso) y marca su boton como activo.
  */
 export function mostrarVista(clave) {
+  if (!puedeVer(clave) || !contenedor) {
+    // Sin acceso: vuelve a la vista login o a la primera permitida.
+    const destino = registro.has('login') ? 'login' : primerAccesible();
+    if (clave !== destino) return mostrarVista(destino);
+    return;
+  }
+
   if (!barraLista) {
     construirBarra();
     barraLista = true;
   }
 
-  const vista = registro.get(clave);
-  if (!vista || !contenedor) return;
-
   vistaActiva = clave;
-  vista.render(contenedor);
+  registro.get(clave).render(contenedor);
   contenedor.scrollTop = 0;
   marcarActiva();
+}
+
+function accesoPermitido(clave) {
+  return puedeVer(clave);
 }
 
 function construirBarra() {
   if (!barra) return;
 
   barra.innerHTML = '';
-
   const lista = document.createElement('ul');
 
   for (const [clave, vista] of registro) {
+    if (clave === 'login') continue;
+    if (!accesoPermitido(clave)) continue;
+
     const elemento = document.createElement('li');
     const boton = document.createElement('button');
     boton.setAttribute('type', 'button');
@@ -75,7 +106,6 @@ function construirBarra() {
 
 function marcarActiva() {
   if (!barra) return;
-
   const botones = barra.querySelectorAll('button[data-vista]');
   for (const boton of botones) {
     const esActiva = boton.dataset.vista === vistaActiva;
