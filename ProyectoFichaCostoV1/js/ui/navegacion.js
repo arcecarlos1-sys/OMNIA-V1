@@ -63,7 +63,6 @@ export function mostrarVista(clave) {
     if (clave !== destino) return mostrarVista(destino);
     return;
   }
-
   if (!barraLista) {
     construirBarra();
     barraLista = true;
@@ -77,6 +76,19 @@ export function mostrarVista(clave) {
 
 function accesoPermitido(clave) {
   return puedeVer(clave);
+}
+
+/**
+ * Devuelve la clave de la primera vista registrada que la sesion
+ * actual puede ver (orden de registro), o null si no hay ninguna.
+ * Usada como destino alternativo cuando la vista pedida no es
+ * accesible y no existe 'login'.
+ */
+function primerAccesible() {
+  for (const clave of registro.keys()) {
+    if (puedeVer(clave)) return clave;
+  }
+  return null;
 }
 
 function construirBarra() {
