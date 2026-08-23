@@ -1,16 +1,32 @@
 /* ============================================================
    configuracion.js
-   Configuracion de la aplicacion preparada para los entornos
-   PRUEBAS y PRODUCCION. Mantienen los entornos separados.
+   Configuracion de la aplicacion, separada por entorno.
 
-   TAREA-01: solo estructura de configuracion. No se definen
-   todavia credenciales ni URLs de Backend/Apps Script.
+   Los VALORES concretos viven en ./valores.js (un archivo por
+   rama): rama 'desarrollo' = PRUEBAS, rama 'main' = PRODUCCION.
+   Ver el encabezado de valores.js para la regla de ramas.
+
+   Importante:
+   - Los IDs de hojas privados de clientes NO viven aqui.
+   - Aqui solo hay identificadores publicos del frontend
+     (apiKey web de Firebase, URL de Apps Script). La seguridad
+     real se valida en Apps Script contra AEME_CONTROL.
    ============================================================ */
+
+import { ENTORNO_ACTIVO, VALORES } from './valores.js';
 
 export const ENTORNOS = Object.freeze({
   PRUEBAS: 'PRUEBAS',
   PRODUCCION: 'PRODUCCION',
 });
+
+function construir(valorBase) {
+  const base = valorBase ?? {};
+  return {
+    firebase: Object.freeze({ ...base.firebase }),
+    backend: Object.freeze({ ...base.backend }),
+  };
+}
 
 const configuraciones = Object.freeze({
   [ENTORNOS.PRUEBAS]: Object.freeze({
@@ -20,6 +36,7 @@ const configuraciones = Object.freeze({
       nombre: 'Ficha de Costo AEME / OMNIA',
       version: '0.1.0',
     }),
+    ...construir(VALORES[ENTORNOS.PRUEBAS]),
   }),
   [ENTORNOS.PRODUCCION]: Object.freeze({
     clave: ENTORNOS.PRODUCCION,
@@ -28,19 +45,19 @@ const configuraciones = Object.freeze({
       nombre: 'Ficha de Costo AEME / OMNIA',
       version: '0.1.0',
     }),
+    ...construir(VALORES[ENTORNOS.PRODUCCION]),
   }),
 });
 
 /**
- * Entorno activo.
- * Cambiar a ENTORNOS.PRODUCCION antes de desplegar en produccion.
- */
-export const ENTORNO_ACTIVO = ENTORNOS.PRUEBAS;
-
-/**
  * Devuelve la configuracion del entorno indicado o, si no existe,
- * la del entorno PRUEBAS como valor seguro.
+ * la del entorno activo en valores.js como valor seguro.
  */
 export function obtenerConfiguracion(entorno = ENTORNO_ACTIVO) {
-  return configuraciones[entorno] ?? configuraciones[ENTORNOS.PRUEBAS];
+  return configuraciones[entorno] ?? configuraciones[ENTORNO_ACTIVO];
+}
+
+/** Entorno activo segun valores.js (definido por rama). */
+export function obtenerEntornoActivo() {
+  return ENTORNO_ACTIVO;
 }

@@ -17,6 +17,11 @@
   </head>
 
   <body>
+    <div id="barra-actualizacion" class="barra-actualizacion" hidden>
+      <p>Hay una nueva versión disponible.</p>
+      <button type="button" class="boton boton-primario boton-mini" data-accion="actualizar">ACTUALIZAR</button>
+    </div>
+
     <div id="app" class="aplicacion">
       <header id="cabecera" class="cabecera">
         <div class="identidad">
@@ -25,6 +30,10 @@
             <p class="titulo-principal">AEME / OMNIA</p>
             <p class="titulo-secundario">Ficha de Costo</p>
           </div>
+        </div>
+        <div class="cabecera-derecha">
+          <span id="indicador-conectividad" class="indicador-conectividad sin-linea" title="Estado de conexión">Sin conexión</span>
+          <button type="button" id="boton-sincronizar" class="boton boton-secundario boton-mini" disabled>SINCRONIZAR</button>
         </div>
         <div id="cabecera-estado" class="cabecera-estado"></div>
       </header>
