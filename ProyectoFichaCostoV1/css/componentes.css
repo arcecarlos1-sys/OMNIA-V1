@@ -1,0 +1,133 @@
+/* ============================================================
+   componentes.css
+   Piezas reutilizables: botones, tarjetas, formularios, avisos.
+   ============================================================ */
+
+/* --- Botones ------------------------------------------------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.65em 1.25em;
+  border: 1px solid transparent;
+  border-radius: var(--radio-base);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    border-color var(--transicion);
+}
+
+.boton-primario {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+}
+
+.boton-primario:hover {
+  background-color: var(--color-azul-claro);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-azul);
+  border: 1px solid var(--color-azul-claro);
+}
+
+.boton-secundario:hover {
+  background-color: var(--color-fondo-claro);
+}
+
+.boton:disabled,
+.boton[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- Tarjetas ------------------------------------------------ */
+
+.tarjeta {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra-suave);
+  padding: var(--espacio-4);
+}
+
+.tarjeta .titulo-tarjeta {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* --- Formularios --------------------------------------------- */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.entrada {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-base);
+  background-color: var(--color-blanco);
+}
+
+.entrada:focus {
+  outline: none;
+  border-color: var(--color-azul-claro);
+  box-shadow: 0 0 0 3px rgba(22, 135, 201, 0.15);
+}
+
+.formulario .acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-4);
+}
+
+/* --- Avisos -------------------------------------------------- */
+
+.aviso {
+  display: flex;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-base);
+  background-color: var(--color-fondo-claro);
+  color: var(--color-texto);
+}
+
+.aviso-informacion {
+  border-color: var(--color-azul-claro);
+  color: var(--color-informacion);
+}
+
+.aviso-exito {
+  border-color: var(--color-exito);
+  color: var(--color-exito);
+}
+
+.aviso-alerta {
+  border-color: var(--color-alerta);
+  color: var(--color-alerta);
+}
+
+/* --- Placeholder de vista ------------------------------------ */
+
+.vista-vacia {
+  text-align: center;
+  padding: var(--espacio-5);
+  color: var(--color-texto-suave);
+}

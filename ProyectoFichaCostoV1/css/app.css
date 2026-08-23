@@ -1,0 +1,139 @@
+/* ============================================================
+   app.css
+   Estilos especificos del layout y la navegacion de la app.
+   ============================================================ */
+
+/* --- Cabecera ----------------------------------------------- */
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-3);
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.marca {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--color-azul-oscuro), var(--color-turquesa));
+  color: var(--color-blanco);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.titulo-principal {
+  font-weight: 700;
+  color: var(--color-azul-oscuro);
+}
+
+.titulo-secundario {
+  font-size: 0.82rem;
+  color: var(--color-texto-suave);
+}
+
+.cabecera-estado {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--color-texto-suave);
+}
+
+/* --- Contenido principal ------------------------------------ */
+
+.contenido-app {
+  padding: var(--espacio-4);
+  outline: none;
+}
+
+/* --- Barra de navegacion (movil: inferior fija) ------------- */
+
+.barra-navegacion {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-blanco);
+  border-top: 1px solid var(--color-borde);
+  padding: var(--espacio-1) 0;
+  z-index: 100;
+}
+
+.barra-navegacion ul {
+  display: flex;
+  justify-content: space-between;
+}
+
+.barra-navegacion li {
+  flex: 1 1 auto;
+}
+
+.barra-navegacion button {
+  display: block;
+  width: 100%;
+  padding: 0.55em 0.4em;
+  border: 0;
+  border-radius: var(--radio-base);
+  background-color: transparent;
+  color: var(--color-texto-suave);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transicion);
+}
+
+.barra-navegacion button:hover {
+  color: var(--color-azul);
+}
+
+.barra-navegacion button.activa {
+  color: var(--color-azul-oscuro);
+  background-color: var(--color-fondo-claro);
+}
+
+@media (min-width: 900px) {
+  .aplicacion {
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "cabecera cabecera"
+      "navegacion contenido";
+  }
+
+  .cabecera {
+    grid-area: cabecera;
+  }
+
+  #barra-navegacion {
+    grid-area: navegacion;
+  }
+
+  #contenido-app {
+    grid-area: contenido;
+  }
+
+  .barra-navegacion {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    background-color: var(--color-blanco);
+    border-left: 1px solid var(--color-borde);
+    border-top: none;
+  }
+
+  .barra-navegacion ul {
+    flex-direction: column;
+  }
+}
+
+/* (los estilos de navegacion de movil y escritorio se completan
+   desde ui/navegacion.js con clases de estado) */

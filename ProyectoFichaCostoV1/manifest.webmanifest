@@ -1,0 +1,11 @@
+{
+  "name": "Ficha de Costo — AEME / OMNIA",
+  "short_name": "Ficha Costo",
+  "description": "Aplicacion para crear y gestionar fichas de costo de AEME / OMNIA.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EAF7FA",
+  "theme_color": "#0F4B7D",
+  "lang": "es",
+  "icons": []
+}

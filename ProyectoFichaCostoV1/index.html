@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha de Costo — AEME / OMNIA</title>
+    <meta
+      name="description"
+      content="Aplicación para crear y gestionar fichas de costo de AEME / OMNIA."
+    />
+    <meta name="theme-color" content="#0F4B7D" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+
+  <body>
+    <div id="app" class="aplicacion">
+      <header id="cabecera" class="cabecera">
+        <div class="identidad">
+          <span class="marca" aria-hidden="true">A/O</span>
+          <div class="titulo">
+            <p class="titulo-principal">AEME / OMNIA</p>
+            <p class="titulo-secundario">Ficha de Costo</p>
+          </div>
+        </div>
+        <div id="cabecera-estado" class="cabecera-estado"></div>
+      </header>
+
+      <nav
+        id="barra-navegacion"
+        class="barra-navegacion"
+        aria-label="Navegacion principal"
+      ></nav>
+
+      <main id="contenido-app" class="contenido-app" tabindex="-1"></main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

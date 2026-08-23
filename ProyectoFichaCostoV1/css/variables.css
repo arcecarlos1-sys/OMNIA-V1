@@ -1,0 +1,51 @@
+/* ============================================================
+   variables.css
+   Variables de marca y paleta de colores de AEME / OMNIA.
+   ============================================================ */
+
+:root {
+  /* Paleta de marca AEME */
+  --color-azul-oscuro: #0f4b7d;
+  --color-azul: #1176b8;
+  --color-azul-claro: #1687c9;
+  --color-turquesa: #1cb2bd;
+  --color-fondo-claro: #eaf7fa;
+  --color-blanco: #ffffff;
+
+  /* Neutros derivados (correspondencia visual) */
+  --color-texto: #1f2b3f;
+  --color-texto-suave: #5a6b7c;
+  --color-borde: #cdddea;
+  --color-fondo: #f6fafc;
+  --color-sombra: rgba(15, 75, 125, 0.12);
+
+  /* Estado */
+  --color-exito: #1a7f4b;
+  --color-alerta: #b3401f;
+  --color-informacion: #1687c9;
+
+  /* Tipografia */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radios y bordes */
+  --radio-base: 10px;
+  --radio-pequena: 6px;
+  --radio-grande: 16px;
+
+  /* Sombras */
+  --sombra-suave: 0 1px 2px rgba(15, 43, 125, 0.06);
+  --sombra-media: 0 4px 12px rgba(15, 43, 125, 0.12);
+
+  /* Espaciado */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 16px;
+  --espacio-4: 24px;
+  --espacio-5: 32px;
+
+  /* Transiciones */
+  --transicion: 160ms ease;
+
+  /* Altura de la barra de navegacion inferior (movil) */
+  --altura-barra-navegacion: 64px;
+}
