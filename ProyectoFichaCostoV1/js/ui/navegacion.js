@@ -54,15 +54,37 @@ export function puedeVer(clave) {
 }
 
 /**
+ * Devuelve la primera vista accesible para la sesión actual.
+ * Prioriza las vistas funcionales y deja Login como último recurso.
+ */
+function primerAccesible() {
+  for (const clave of registro.keys()) {
+    if (clave !== 'login' && puedeVer(clave)) {
+      return clave;
+    }
+  }
+
+  return registro.has('login') ? 'login' : null;
+}
+
+/**
  * Muestra la vista indicada (si hay acceso) y marca su boton como activo.
  */
 export function mostrarVista(clave) {
   if (!puedeVer(clave) || !contenedor) {
-    // Sin acceso: vuelve a la vista login o a la primera permitida.
-    const destino = registro.has('login') ? 'login' : primerAccesible();
-    if (clave !== destino) return mostrarVista(destino);
-    return;
+  const sesion = obtenerSesion();
+
+  const destino =
+    sesion?.estado === 'activa'
+      ? primerAccesible()
+      : (registro.has('login') ? 'login' : primerAccesible());
+
+  if (destino && clave !== destino) {
+    return mostrarVista(destino);
   }
+
+  return;
+}
   if (!barraLista) {
     construirBarra();
     barraLista = true;
